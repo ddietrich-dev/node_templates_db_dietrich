@@ -1,0 +1,18 @@
+extends layouts/main
+ 
+block content
+  .p-5.bg-light.rounded-3
+    h1.display-4 Willkommen!
+    p.lead Dies ist eine Express-Anwendung.
+    hr.my-4
+    a.btn.btn-primary.btn-lg(href="/about" role="button") Mehr erfahren
+ 
+    //- Condition
+    if user.logged_in
+      p Eingeloggt als #{user.name}
+    else
+      a(href="/login") Anmelden
+ 
+block scripts
+  script.
+    console.log('Startseite geladen');
