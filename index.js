@@ -12,7 +12,11 @@ const loggingMiddleware = (req, res, next) => {
   next(); // Hand over to next middleware or route
 };
 
+const express = require('express');
 const app = express();
+
+// middleware for parsing form data
+app.use(express.urlencoded({ extended: true }));
 
 app.set('view engine', 'pug');
 
@@ -26,7 +30,7 @@ app.use('/css', express.static('./node_modules/bootstrap/dist/css'));
 app.use('/js', express.static('./node_modules/bootstrap/dist/js'));
 
 // get 'about'
-app.get('/about', (req, res) => {
+app.get('/about', async (req, res) => {
     res.render('/about', {
         title: 'über uns'
     })
@@ -43,7 +47,8 @@ try {
     console.log(users);
 } catch (error) {
     console.log(error);
-    return res.render('users', {
+    return res.render('users',
+        {
         error_msg: error
     });
 } finally {
@@ -52,6 +57,32 @@ try {
     res.render('users', {
         users: users
     });
+});
+
+// get registry 
+app.get('/register', (req, res) => {
+    res.render('/register', {
+        error: null                     // create empty error field, if not exists
+    })
+});
+
+// post registry
+app.post('/register', async (req, res) => {
+  // get data from request body
+  const { username, email, password } = req.body;
+
+  try {
+    // placeholder for database logic
+    // await db.execute('INSERT INTO users (...) VALUES (...)', [username, email, password]);
+    
+    // if succeeded forward to /users Route
+    res.redirect('/users');
+  } catch (error) {
+    // if error - render template again and show error message
+    res.render('register', { 
+      error: 'Fehler bei der Registrierung: ' + error.message 
+    });
+  }
 });
 
 // start server

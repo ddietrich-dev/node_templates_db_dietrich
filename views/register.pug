@@ -1,0 +1,33 @@
+doctype html
+html
+  head
+    title Registrierung
+    style.
+      .error { color: red; font-size: 0.9em; }
+      .form-group { margin-bottom: 15px; }
+  body
+    h1 Registrieren
+
+    // if error show error message
+    if error
+      p.error= error
+
+    form(action='/register', method='POST')
+      .form-group
+        label(for='username') Benutzername:
+        br
+        input(type='text', id='username', name='username', required)
+      
+      .form-group
+        label(for='email') E-Mail:
+        br
+        input(type='email', id='email', name='email', required)
+
+      .form-group
+        label(for='password') Passwort:
+        br
+        input(type='password', id='password', name='password', required)
+
+      button(type='submit') Registrieren
+
+    p Schon registriert? #[a(href='/login') Hier einloggen]
