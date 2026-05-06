@@ -12,7 +12,7 @@ const loggingMiddleware = (req, res, next) => {
   next(); // Hand over to next middleware or route
 };
 
-const express = require('express');
+// const express = require('express');
 const app = express();
 
 // middleware for parsing form data
@@ -31,7 +31,7 @@ app.use('/js', express.static('./node_modules/bootstrap/dist/js'));
 
 // get 'about'
 app.get('/about', async (req, res) => {
-    res.render('/about', {
+    res.render('about', {
         title: 'über uns'
     })
 });
@@ -61,7 +61,7 @@ try {
 
 // get registry 
 app.get('/register', (req, res) => {
-    res.render('/register', {
+    res.render('register', {
         error: null                     // create empty error field, if not exists
     })
 });
@@ -76,7 +76,7 @@ app.post('/register', async (req, res) => {
     // await db.execute('INSERT INTO users (...) VALUES (...)', [username, email, password]);
     
     // if succeeded forward to /users Route
-    res.redirect('/users');
+    res.redirect('users');
   } catch (error) {
     // if error - render template again and show error message
     res.render('register', { 
