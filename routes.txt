@@ -1,0 +1,7 @@
+routing params for Browser queries:
+
+/about -> start site/about
+/login -> login site
+/register -> registry formular
+/change_password -> change password
+/users -> list all users

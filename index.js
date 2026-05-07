@@ -39,25 +39,28 @@ const pool = mariadb.createPool({
     insertIdAsNumber: true,
     idleTimeout: 30000              // close unused connections after 30 seconds
 });                                 // 'idle' german: 'ruhend', 'untätig', 'leerlaufend'
+let conn = pool.getConnection();
+console.log(conn);
+
 
 // 4. Routes
 // GET: startsite/about
-app.get('/about', async (req, res) => {
-    res.render('about', {
+app.get(`/about`, async (req, res) => {
+    res.render(`about`, {
         title: 'über uns'
     })
 });
 
 // GET: login site
-app.get('/login', (req, res) => {
-    res.render('login', {
+app.get(`/login`, (req, res) => {
+    res.render(`login`, {
 title: 'Benutzer einloggen',
 error: null
     });
 });
 
 // POST login process
-app.post('/login', async (req, res) => {
+app.post(`/login`, async (req, res) => {
     const { email, password } = req.body;
     let conn;
     try {
@@ -78,11 +81,11 @@ app.post('/login', async (req, res) => {
         }
 
         // c) success forward to dashboard or users
-        res.redirect('/users');
+        res.redirect(`/users`);
 
     } catch (error) {
         console.log(error);
-        return res.render('login', {
+        return res.render(`login`, {
             title: 'Benutzer einloggen',
             error_msg: error.message
         });
@@ -93,14 +96,14 @@ app.post('/login', async (req, res) => {
 });
 
 // GET: registry formular
-app.get('/register', (req, res) => {
-    res.render('register', {
+app.get(`/register`, (req, res) => {
+    res.render(`register`, {
         error: null                 // create empty error field, if not exists
     })
 });
 
 // POST: registry process
-app.post('/register', async(req, res) => {
+app.post(`/register`, async(req, res) => {
     const { username, name, email, password } = req.body;
     const password_hash = await bcrypt.hash(password, 12);
     console.log("New hash generated:", password_hash);
@@ -124,11 +127,35 @@ app.post('/register', async(req, res) => {
                 title: 'Benutzer:in registrieren',
                 error_msg: error_message});
             }
-            res.redirect('/users');     // change direction and take route to this one
+            res.redirect(`/users`);     // change direction and take route to this one
         });
 
+// GET: show site change password
+app.get(`/change_password`, (req, res) => {
+    console.log('change_password was called');
+    res.render(`change_password`, {
+        title: 'Passwort ändern',
+        headline: 'Ändern sie ihr Passwort'
+    });
+});
+
+// POST: password changing process
+app.post(`/change_password`, async (req, res) => {
+    // read data from formular
+    const { email, password } = req.body;
+    console.log(req.body);
+    const password_hashed = await bcrypt.hash(password, 12);    // variable for secure password hashing
+    console.log(password_hashed);
+
+    let conn;
+
+    // save data in db
+    try {
+
+
+
 // GET: list all users from database
-app.get('/users', async (req, res) => {
+app.get(`/users`, async (req, res) => {
 console.log('users was called');
 let conn;
 let users;
@@ -138,14 +165,14 @@ try {
     // console.log(users);
 } catch (error) {
     console.log(error);
-    return res.render('users',
+    return res.render(`users`,
         {
         error_msg: error
     });
 } finally {
     if (conn) conn.release();
     }
-    res.render('users', {
+    res.render(`users`, {
         users: users
     });
 });
